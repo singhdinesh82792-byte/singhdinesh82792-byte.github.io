@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>LocalBoost.cg</title>
+<meta name="claude:search" content="A simple links page for LocalBoost.cg, a small business offering Instagram reels, posters and NFC review cards. Visitors tap a button to leave a Google review, chat on WhatsApp, follow on Instagram or pay by UPI. Looks like a Linktree-style mobile page with big buttons.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+  :root {
+    box-sizing: border-box;
+    padding-top: env(safe-area-inset-top, 0px);
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+    --bg: #f4f7fc;
+    --card: #ffffff;
+    --text: #0f1b33;
+    --muted: #5a6882;
+    --blue: #0b3d91;
+    --border: #d9e1f0;
+    color-scheme: light;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #0c1424;
+      --card: #16213a;
+      --text: #eef3ff;
+      --muted: #9fb0d0;
+      --blue: #6ea0ff;
+      --border: #2a3a5e;
+      color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #0c1424; --card: #16213a; --text: #eef3ff;
+    --muted: #9fb0d0; --blue: #6ea0ff; --border: #2a3a5e;
+    color-scheme: dark;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html { scroll-padding-top: env(safe-area-inset-top, 0px); }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+  }
+  main { width: 100%; max-width: 440px; padding: 36px 20px 40px; text-align: center; }
+  .logo {
+    width: 84px; height: 84px; margin: 0 auto 14px;
+    border-radius: 50%; background: var(--blue); color: #fff;
+    display: grid; place-items: center; font-size: 38px; font-weight: 700;
+  }
+  h1 { margin: 0 0 6px; font-size: 26px; }
+  .sub { margin: 0 0 28px; color: var(--muted); font-size: 15px; line-height: 1.5; }
+  .btn {
+    display: flex; align-items: center; gap: 14px;
+    width: 100%; margin-bottom: 14px; padding: 16px 18px;
+    background: var(--card); color: var(--text);
+    border: 1.5px solid var(--border); border-radius: 16px;
+    text-decoration: none; font-size: 17px; font-weight: 600; text-align: left;
+    cursor: pointer; font-family: inherit;
+  }
+  .btn:active { transform: scale(0.98); }
+  .ico {
+    flex: 0 0 44px; height: 44px; border-radius: 12px;
+    display: grid; place-items: center; font-size: 22px; color: #fff;
+  }
+  .wa { background: #25d366; }
+  .ig { background: linear-gradient(45deg, #f9a03f, #e1306c, #833ab4); }
+  .upi { background: #0b3d91; }
+  .gr { background: #f5b301; }
+  .btn small { display: block; margin-top: 2px; font-weight: 400; font-size: 13px; color: var(--muted); }
+  .upiid {
+    margin-top: 6px; font-size: 14px; color: var(--muted);
+  }
+  .upiid button {
+    margin-top: 8px; padding: 10px 16px; border-radius: 10px;
+    border: 1.5px solid var(--border); background: transparent;
+    color: var(--text); font-size: 14px; font-family: inherit; cursor: pointer;
+  }
+  footer { margin-top: 28px; font-size: 14px; color: var(--muted); }
+</style>
+</head>
+<body>
+<main>
+  <div class="logo" aria-hidden="true">L</div>
+  <h1>LocalBoost.cg</h1>
+  <p class="sub">Instagram reels, posters and NFC review cards for local shops.</p>
+
+  <a class="btn" id="review" href="#" target="_blank" rel="noopener" style="display:none">
+    <span class="ico gr" aria-hidden="true">⭐</span>
+    <span>Review us on Google<small>Takes 10 seconds</small></span>
+  </a>
+
+  <a class="btn" href="https://wa.me/917828168833?s=t" target="_blank" rel="noopener">
+    <span class="ico wa" aria-hidden="true">💬</span>
+    <span>Chat on WhatsApp<small>Message us for a free demo</small></span>
+  </a>
+
+  <a class="btn" href="https://www.instagram.com/localboost.cg" target="_blank" rel="noopener">
+    <span class="ico ig" aria-hidden="true">📸</span>
+    <span>Follow on Instagram<small>@localboost.cg</small></span>
+  </a>
+
+  <a class="btn" href="upi://pay?pa=7828168833@ybl&amp;pn=Dinesh%20Kumar&amp;cu=INR">
+    <span class="ico upi" aria-hidden="true">₹</span>
+    <span>Pay with UPI<small>Opens your UPI app</small></span>
+  </a>
+
+  <div class="upiid">
+    UPI ID: <strong id="upiid">7828168833@ybl</strong><br>
+    <button type="button" id="copy">Copy UPI ID</button>
+  </div>
+
+  <footer>Thank you! Visit again 🙏</footer>
+</main>
+
+<script>
+  // Paste the Google review link between the quotes below, and the button will appear.
+  var REVIEW_URL = "https://g.page/r/CT35cbk5ZTXyECE/review";
+  if (REVIEW_URL) {
+    var r = document.getElementById("review");
+    r.href = REVIEW_URL; r.style.display = "flex";
+  }
+  var btn = document.getElementById("copy");
+  btn.addEventListener("click", function () {
+    var text = document.getElementById("upiid").textContent;
+    function done() { btn.textContent = "Copied ✓"; setTimeout(function () { btn.textContent = "Copy UPI ID"; }, 2000); }
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(done, fallback);
+      } else { fallback(); }
+    } catch (e) { fallback(); }
+    function fallback() {
+      try {
+        var ta = document.createElement("textarea");
+        ta.value = text; document.body.appendChild(ta); ta.select();
+        document.execCommand("copy"); document.body.removeChild(ta); done();
+      } catch (e) { btn.textContent = "Long-press the ID to copy"; }
+    }
+  });
+</script>
+</body>
+</html>
